@@ -1,0 +1,166 @@
+# ==============================================================================
+# Open-Web-App - GN 构建参数（完全去 Google 化）
+# ==============================================================================
+
+# ---- 品牌与标识 ----
+# 使用 Chromium 品牌，非 Google Chrome 品牌
+is_chrome_branded = false
+is_chrome_for_testing = false
+is_official_build = true
+
+# ---- Google API Keys（全部清空）----
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+
+# ---- Google 同步服务 ----
+# 禁用 Chrome Sync（依赖 Google 账号服务）
+enable_service_discovery = false
+enable_one_click_signin = false
+
+# ---- 安全浏览 ----
+# 完全禁用 Safe Browsing（连接 Google 服务器检查 URL）
+safe_browsing_mode = 0
+
+# ---- 翻译服务 ----
+# 禁用 Google Translate 集成
+enable_translate = false
+
+# ---- 遥测与追踪 ----
+# 禁用所有遥测、统计和使用情况上报
+enable_metrics_reporting = false
+enable_hwid_reporting = false
+enable_domain_reliability = false
+enable_reporting = false
+enable_rlz = false
+
+# ---- 更新服务 ----
+# 禁用 Google Update（应用将不再自动更新）
+# 注意：Chromium 本身不包含 Google Update，此选项主要用于 CI 构建
+enable_updater = false
+
+# ---- 网络探测 ----
+# 禁用 Google 网络探测（Captive Portal 检测会连接 Google 服务器）
+enable_captive_portal_detection = false
+enable_network_time_service = false
+
+# ---- Google Cloud Messaging ----
+# 禁用 GCM/FCM 推送通知
+enable_gcm = false
+
+# ---- Google Now / Feed ----
+# 禁用 Google Now / Discover Feed
+enable_google_now = false
+
+# ---- 受监管用户 ----
+# 禁用受监管用户功能（依赖 Google Family Link）
+enable_supervised_users = false
+
+# ---- Hangouts/Meet 扩展 ----
+# 禁用 Hangout Services 扩展
+enable_hangout_services_extension = false
+
+# ---- 远程桌面 ----
+# 禁用 Chrome Remote Desktop
+enable_remoting = false
+
+# ---- 网页应用商店 ----
+# 禁用 Chrome Web Store 集成（仍可手动安装扩展）
+# 设为 true 保留扩展支持但移除 Web Store 依赖
+enable_extensions = true
+enable_webstore = false
+
+# ---- 后台模式 ----
+# 禁用后台运行模式（减少资源占用和网络连接）
+enable_background_mode = false
+
+# ---- DRM/Widevine ----
+# 禁用 Widevine CDM（Google 的 DRM 方案）
+# 注意：这将使 Netflix、Disney+ 等流媒体无法使用
+enable_widevine = false
+
+# ---- 打印与 PDF ----
+# 保留打印功能和 PDF 查看器
+enable_basic_printing = true
+enable_print_preview = true
+enable_pdf = true
+
+# ---- 拼写检查 ----
+# 保留拼写检查但使用本地词典
+enable_spellcheck = true
+spellcheck_panel_enable_custom_words = true
+
+# ---- mDNS/DNS-SD ----
+# 禁用 mDNS（局域网服务发现，可能泄露信息）
+enable_mdns = false
+
+# ---- 离线页面 ----
+# 禁用离线页面功能
+enable_offline_pages = false
+
+# ---- 阅读清单 ----
+# 禁用阅读清单
+enable_reading_list = false
+
+# ---- 资源优化 ----
+# 启用编译优化（减小二进制大小）
+# optimize_webui = true
+# bundle_widevine_cdm = false
+
+# ---- 平台特定 ----
+if (is_linux) {
+  # Linux 下使用系统库而非 Google 提供的预编译库
+  use_system_libjpeg = true
+  use_system_zlib = true
+  use_system_libpng = true
+  use_system_libusb = true
+  use_system_freetype = true
+  use_system_harfbuzz = true
+  use_system_libdrm = true
+  use_gtk4 = false          # 继续使用 GTK3，更稳定
+  use_system_libwayland = true
+}
+
+if (is_mac) {
+  # macOS 构建优化
+  mac_deployment_target = "11.0"
+  mac_sdk_min = "11.0"
+}
+
+# ---- 编译器优化 ----
+# 启用链接时优化（减小二进制体积）
+use_thin_lto = true
+thin_lto_enable_optimizations = true
+
+# 不使用 Google 的分布式编译服务
+use_goma = false
+use_remoteexec = false
+
+# 使用 clang 编译器
+is_clang = true
+clang_use_chrome_plugins = false
+
+# ---- 调试与开发 ----
+# 发布版本禁用调试信息
+blink_symbol_level = 0
+symbol_level = 0
+
+# 禁用 DCHECK（启用 release 优化）
+dcheck_always_on = false
+
+# ---- 第三方集成 ----
+# 禁用集成第三方 Google 服务
+enable_arcore = false            # ARCore (Google AR)
+enable_cast_receiver = false     # Chromecast 接收器
+enable_plugins = false           # NPAPI 插件（已过时）
+
+# ---- 其他 ----
+# 保留 WebRTC（去 Google 化但仍保留核心功能）
+enable_webrtc = true
+# 禁用 WebRTC 中的 Google 特定功能
+rtc_use_h264 = true              # 使用 OpenH264
+rtc_enable_protobuf = false
+rtc_include_tests = false
+
+# 保留开发者工具
+enable_devtools = true
